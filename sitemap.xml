@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://thymebridge.com/</loc></url>
+  <url><loc>https://thymebridge.com/services</loc></url>
   <url><loc>https://thymebridge.com/about</loc></url>
   <url><loc>https://thymebridge.com/contact</loc></url>
   <url><loc>https://thymebridge.com/get-a-quote</loc></url>
@@ -8,4 +9,13 @@
   <url><loc>https://thymebridge.com/consumer-unit</loc></url>
   <url><loc>https://thymebridge.com/full-rewire</loc></url>
   <url><loc>https://thymebridge.com/general-job</loc></url>
+  <url><loc>https://thymebridge.com/emergency-electrician</loc></url>
+  <url><loc>https://thymebridge.com/fault-finding</loc></url>
+  <url><loc>https://thymebridge.com/eicr</loc></url>
+  <url><loc>https://thymebridge.com/sockets-switches</loc></url>
+  <url><loc>https://thymebridge.com/lighting</loc></url>
+  <url><loc>https://thymebridge.com/showers-cookers</loc></url>
+  <url><loc>https://thymebridge.com/smoke-alarms-fans</loc></url>
+  <url><loc>https://thymebridge.com/battery-storage</loc></url>
+  <url><loc>https://thymebridge.com/commercial-electrician</loc></url>
 </urlset>

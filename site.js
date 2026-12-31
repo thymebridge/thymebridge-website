@@ -377,6 +377,7 @@
         full_name: name,
         phone: phone,
         email: email,
+        postcode: form.postcode ? form.postcode.value.trim().toUpperCase() : '',
         message: message,
         website: form.website ? form.website.value : '',
         submitted_at: new Date().toISOString()

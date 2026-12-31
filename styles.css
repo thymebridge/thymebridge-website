@@ -945,7 +945,7 @@ a.service .go { color: #1F7A4D; font-weight: 800; }
   .nav a:not(.call) { display: none; }
 }
 
-/* Logo with "Partnered with PM Electrical" underneath */
+/* Logo text */
 .logo-text { display: flex; flex-direction: column; justify-content: center; line-height: 1.1; }
 .logo-text small {
   display: block; margin-top: 2px;
@@ -954,5 +954,15 @@ a.service .go { color: #1F7A4D; font-weight: 800; }
 }
 @media (max-width: 430px) {
   .logo-text small { font-size: 10px; }
-  .nav a:not(.call):not(.quote) { display: none; }
+  .nav a:not(.call):not(.quote):not(.services) { display: none; }
 }
+
+/* Service pages */
+.crumbs { margin: 0; font-size: 14px; color: var(--quiet); }
+.page-actions { margin-top: -6px; }
+.ticks { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.ticks li { position: relative; padding: 4px 0 4px 24px; }
+.ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--call); font-weight: 800; }
+h2.group, h3.group { margin: 0 0 12px; font-size: 22px; font-family: var(--display); }
+#services .section { margin-top: 26px; }
+.content-main .gallery figure img { aspect-ratio: 3 / 4; }
