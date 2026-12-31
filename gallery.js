@@ -119,3 +119,19 @@
   }, { threshold: [0, 0.6] });
   videos.forEach(function (v) { watch.observe(v); });
 })();
+
+/* Job cards: slide through the photos inside one card. */
+(function () {
+  document.querySelectorAll('.job-pic').forEach(function (card) {
+    var strip = card.querySelector('.job-strip'), n = strip.children.length;
+    var badge = card.querySelector('.badge');
+    if (n < 2) return;
+    function index() { return Math.round(strip.scrollLeft / strip.clientWidth); }
+    strip.addEventListener('scroll', function () { badge.textContent = (index() + 1) + ' of ' + n; }, { passive: true });
+    card.querySelectorAll('[data-card]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        strip.scrollTo({ left: ((index() + Number(b.dataset.card) + n) % n) * strip.clientWidth, behavior: 'smooth' });
+      });
+    });
+  });
+})();
