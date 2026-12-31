@@ -1012,3 +1012,21 @@ html.viewing, html.viewing body { overflow: hidden; }
 .viewer-slide img, .viewer-slide video { max-width: 100%; max-height: 100%; }
 .viewer-nav { display: flex; align-items: center; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
 .viewer-nav .btn { flex: 1; margin: 0; max-width: 420px; margin-inline: auto; background: var(--call); color: #fff; text-align: center; }
+
+/* Drop-down menu on phones and tablets */
+.menu { display: none; }
+@media (max-width: 900px) {
+  .site-header { position: relative; z-index: 30; clip-path: none; box-shadow: none; border-image: linear-gradient(var(--bar-bg), var(--bar-bg)) fill 0 // 0 100vw; }
+  .nav { margin-left: auto; }
+  .nav a:not(.call) { display: none; }
+  .menu { display: block; margin-left: 8px; }
+  .menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid rgba(255, 255, 255, 0.6); border-radius: 12px; color: #fff; }
+  .menu summary::-webkit-details-marker { display: none; }
+  .menu summary span, .menu summary span::before, .menu summary span::after { display: block; width: 20px; height: 2px; background: currentColor; content: ""; }
+  .menu summary span { position: relative; }
+  .menu summary span::before { position: absolute; top: -6px; }
+  .menu summary span::after { position: absolute; top: 6px; }
+  .menu-list { position: absolute; top: 100%; right: 12px; width: min(260px, calc(100vw - 24px)); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 14px 34px rgba(8, 35, 24, 0.28); overflow: hidden; }
+  .menu-list a { display: block; padding: 14px 18px; color: var(--ink); text-decoration: none; font-weight: 700; border-top: 1px solid var(--line); }
+  .menu-list a:first-child { border-top: 0; }
+}
