@@ -87,10 +87,15 @@
   function hasPhone() { return !isPlaceholder(SITE.phone); }
   function hasWhatsapp() { return !isPlaceholder(SITE.whatsapp); }
 
-  function trackLead(service) {
+  // Meta Pixel Lead: does nothing until the Pixel base code is on the page
+  function trackMetaLead(service) {
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Lead', { content_name: service });
     }
+  }
+
+  function trackLead(service) {
+    trackMetaLead(service);
     // Google Ads conversion: only fires after a lead has really sent
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'conversion', { 'send_to': 'AW-17965600952/IjL2CIGRsbodELih1fZC' });
@@ -382,6 +387,7 @@
         website: form.website ? form.website.value : '',
         submitted_at: new Date().toISOString()
       }, tracking())).then(function () {
+        trackMetaLead('Contact form');
         form.hidden = true;
         done.hidden = false;
         done.focus();
