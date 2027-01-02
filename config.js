@@ -2,7 +2,7 @@
   Thymebridge site settings — edit these and every page updates.
 
   IMPORTANT: browsers keep this file for a year. After any change here (or in styles.css,
-  site.js or gallery.js), raise the ?v= number on every page, e.g. ?v=20 to ?v=21,
+  site.js or gallery.js), raise the ?v= number on every page, e.g. ?v=21 to ?v=22,
   or returning visitors keep seeing the old version.
 
   Leave a setting empty ('') and the site hides it:
@@ -29,8 +29,6 @@ window.SITE = {
   callOutFrom: '£TBC',
   eicrDomesticFrom: '£TBC',
   consumerUnitFrom: '£TBC',
-  // CONFLICT to settle: the site says EV chargers from £400, but past ads said £550 and £780.
-  // If the answer isn't £400, also change it on the home, services, ev-charger and battery-storage pages.
   evChargerFrom: '£TBC'
 };
 
