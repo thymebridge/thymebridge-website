@@ -197,7 +197,7 @@ img, svg { max-width: 100%; }
   font-size: 14px;
 }
 
-.card h1 {
+.card h1, .card .q-title {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
@@ -205,7 +205,7 @@ img, svg { max-width: 100%; }
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
-.card h1:focus { outline: none; }
+.card .q-title:focus { outline: none; }
 
 .sub {
   margin: 8px 0 0;
@@ -778,7 +778,7 @@ a.service .go { margin-top: 6px; color: var(--accent); font-weight: 700; }
   .option { min-height: 48px; }
   .trust { display: none; }
   .card { padding: 16px 16px; }
-  .card h1 { font-size: 24px; }
+  .card h1, .card .q-title { font-size: 24px; }
   .fields { gap: 8px; margin-top: 12px; }
   .field input { min-height: 46px; padding: 8px 14px; }
   .btn { min-height: 52px; margin-top: 10px; }
@@ -824,7 +824,7 @@ a.service .go { margin-top: 6px; color: var(--accent); font-weight: 700; }
   --error: #B3261E;
 }
 body { background: var(--bg); color: var(--ink); }
-h1, h2, h3, .card h1, .content-main h1, .content-main h2, .home-section h2, .hero h1 { letter-spacing: -0.01em; }
+h1, h2, h3, .card h1, .card .q-title, .content-main h1, .content-main h2, .home-section h2, .hero h1 { letter-spacing: -0.01em; }
 a { color: #1F7A4D; }
 a:hover { color: var(--ink); }
 
@@ -1049,3 +1049,31 @@ html.viewing, html.viewing body { overflow: hidden; }
 .job-pic button { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: 0; border-radius: 99px; background: rgba(8, 35, 24, 0.7); color: #fff; font: 700 24px/1 var(--body); cursor: pointer; }
 .job-pic .prev { left: 8px; }
 .job-pic .next { right: 8px; }
+
+/* "From" price block */
+.price .amount { margin: 6px 0 10px; color: var(--ink); font: 800 30px/1.1 var(--display); }
+.price .amount span { color: var(--muted); font: 600 15px/1 var(--body); }
+.price-guide { margin: 0 0 24px; font-size: 20px; font-weight: 800; color: var(--ink); }
+
+/* Quiz pages: heading, quiz, then the written information on a solid background */
+.quiz-page { flex: 1 1 auto; width: 100%; }
+.quiz-page .quiz-main { flex-direction: column; gap: 12px; padding-bottom: 32px; }
+.quiz-h1 { width: 100%; max-width: 520px; margin: 4px 0 0; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 5.4vw, 26px); line-height: 1.15; }
+@media (min-width: 960px) { .quiz-page .quiz-main { align-items: flex-start; padding-top: 24px; padding-bottom: 56px; } }
+.quiz-info { background: var(--bg); border-top: 1px solid var(--line); }
+.quiz-info .content-main > .section:first-child { margin-top: 12px; }
+
+/* Longer written sections */
+.prose p { margin: 0 0 12px; max-width: 68ch; }
+.prose > :last-child { margin-bottom: 0; }
+.prose ul, .prose ol { margin: 0 0 12px; }
+.numbered, .codes { color: var(--muted); padding-left: 22px; }
+.numbered li, .codes li { padding: 4px 0; }
+
+/* Emergency tile on the quote page */
+.card .option-call { background: var(--call); border-color: var(--call); color: #fff; }
+.card .option-call:hover, .card .option-call:focus-visible { background: #17603C; border-color: #17603C; color: #fff; }
+.option-call::after { border-color: #fff; }
+.option-call small { display: block; font-size: 14px; font-weight: 500; }
+/* Hold the quiz's space until it loads, so the page doesn't jump */
+#quiz:not(:has(.q-title)) { min-height: var(--quiz-h, 420px); }

@@ -87,10 +87,33 @@
   function hasPhone() { return !isPlaceholder(SITE.phone); }
   function hasWhatsapp() { return !isPlaceholder(SITE.whatsapp); }
 
-  function trackLead(service) {
+  /* ---------- Meta Pixel: loads only once metaPixelId is set in config.js ---------- */
+
+  function loadMetaPixel() {
+    var id = String(SITE.metaPixelId || '').trim();
+    if (!/^\d{6,20}$/.test(id) || window.fbq) return;
+    var n = window.fbq = function () {
+      n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    var t = document.createElement('script');
+    t.async = true;
+    t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    document.head.appendChild(t);
+    window.fbq('init', id);
+    window.fbq('track', 'PageView');
+  }
+
+  // Called only after an enquiry has really sent
+  function trackMetaLead(service) {
     if (typeof window.fbq === 'function') {
       window.fbq('track', 'Lead', { content_name: service });
     }
+  }
+
+  function trackLead(service) {
+    trackMetaLead(service);
     // Google Ads conversion: only fires after a lead has really sent
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'conversion', { 'send_to': 'AW-17965600952/IjL2CIGRsbodELih1fZC' });
@@ -144,7 +167,7 @@
     function choiceStep(q) {
       var html = progress();
       if (i === 0 && cfg.eyebrow) html += '<p class="eyebrow">' + esc(cfg.eyebrow) + '</p>';
-      html += '<h1 tabindex="-1">' + esc(q.title) + '</h1>';
+      html += '<h2 class="q-title" tabindex="-1">' + esc(q.title) + '</h2>';
       if (q.sub) html += '<p class="sub">' + esc(q.sub) + '</p>';
       html += '<div class="options">';
       q.options.forEach(function (opt, k) {
@@ -163,7 +186,7 @@
     function textStep(q) {
       var html = progress();
       if (i === 0 && cfg.eyebrow) html += '<p class="eyebrow">' + esc(cfg.eyebrow) + '</p>';
-      html += '<h1 tabindex="-1">' + esc(q.title) + '</h1>';
+      html += '<h2 class="q-title" tabindex="-1">' + esc(q.title) + '</h2>';
       if (q.sub) html += '<p class="sub">' + esc(q.sub) + '</p>';
       html += '<form class="fields" data-form="text" novalidate>' +
           '<label class="field"><span class="sr-only">' + esc(q.title) + '</span>' +
@@ -177,7 +200,7 @@
 
     function postcodeStep() {
       return progress() +
-        '<h1 tabindex="-1">What\'s your postcode?</h1>' +
+        '<h2 class="q-title" tabindex="-1">What\'s your postcode?</h2>' +
         '<form class="fields" data-form="postcode" novalidate>' +
           '<label class="field">So we can check we cover your area' +
             '<input class="upper" name="postcode" type="text" autocomplete="postal-code" inputmode="text" placeholder="e.g. B3 2BS" value="' + esc(lead.postcode) + '" required>' +
@@ -189,7 +212,7 @@
 
     function contactStep() {
       return progress() +
-        '<h1 tabindex="-1">Where should we send your price?</h1>' +
+        '<h2 class="q-title" tabindex="-1">Where should we send your price?</h2>' +
         '<form class="fields" data-form="contact" novalidate>' +
           '<label class="field">Full name' +
             '<input name="fullname" type="text" autocomplete="name" value="' + esc(lead.name) + '" required>' +
@@ -209,7 +232,7 @@
 
     function thanksStep() {
       var html = '<div class="tick" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E21" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
-        '<h1 tabindex="-1">Thanks — we\'ll call you shortly</h1>' +
+        '<h2 class="q-title" tabindex="-1">Thanks — we\'ll call you shortly</h2>' +
         '';
       if (hasWhatsapp()) {
         html += '<p class="sub">' + esc(cfg.thanksText || 'One of our team will be in touch to confirm your price.') + '</p>';
@@ -230,7 +253,7 @@
       else card.innerHTML = choiceStep(step);
 
       if (focus) {
-        var h = card.querySelector('h1');
+        var h = card.querySelector('.q-title');
         if (h) h.focus({ preventScroll: true });
         window.scrollTo(0, 0);
       }
@@ -316,6 +339,8 @@
       btn.textContent = 'Sending…';
 
       var parts = lead.name.split(/\s+/);
+      var blanks = {};
+      (cfg.blankFields || []).forEach(function (k) { blanks[k] = ''; });
       var payload = Object.assign({
         form: 'quiz',
         service: cfg.service,
@@ -327,7 +352,7 @@
         postcode: lead.postcode,
         website: form.website ? form.website.value : '',
         submitted_at: new Date().toISOString()
-      }, answers, tracking());
+      }, blanks, answers, tracking());
 
       send(payload).then(function () {
         trackLead(cfg.service);
@@ -382,6 +407,7 @@
         website: form.website ? form.website.value : '',
         submitted_at: new Date().toISOString()
       }, tracking())).then(function () {
+        trackMetaLead('Contact form');
         form.hidden = true;
         done.hidden = false;
         done.focus();
@@ -421,6 +447,8 @@
       el.textContent = new Date().getFullYear();
     });
   }
+
+  loadMetaPixel();
 
   document.addEventListener('DOMContentLoaded', function () {
     applySettings();
